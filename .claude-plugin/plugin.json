@@ -1,6 +1,6 @@
 {
   "name": "rudder",
-  "version": "2.10.0",
+  "version": "2.10.1",
   "description": "Collection of utilities to smoothen Claude Code UX: log/blocker capture, plugin/MCP primitives, repo and docs spawning, and the canonical user-data storage convention. (Context skills moved to Context-Mgmt, session-hopping skills to Claude-Hopper.)",
   "author": {
     "name": "Daniel Rosehill",

@@ -1,11 +1,11 @@
 ---
 name: scaffold-planning
-description: Create a lightweight `planning/` folder in the current repo with leftover-tasks.md, blockers.md, session-logs/, and handovers/. Idempotent — leaves existing files alone. Acknowledges task-queuer's heavyweight structure if present without duplicating. Use when the user says "scaffold planning", "set up planning folder", "init planning", or when another claude-rudder skill needs the structure and finds it missing.
+description: Create a lightweight `planning/` folder in the current repo with leftover-tasks.md, blockers.md, session-logs/, and handovers/. Idempotent — leaves existing files alone. Acknowledges flow-control's heavyweight structure if present without duplicating. Use when the user says "scaffold planning", "set up planning folder", "init planning", or when another claude-rudder skill needs the structure and finds it missing.
 ---
 
 # Scaffold Planning Folder
 
-Lightweight planning structure for repos. Lives at `<repo-root>/planning/`. Designed to coexist with `task-queuer@danielrosehill`'s heavier queue if both are in use.
+Lightweight planning structure for repos. Lives at `<repo-root>/planning/`. Designed to coexist with `flow-control@danielrosehill`'s heavier queue if both are in use.
 
 ## What it creates
 
@@ -44,9 +44,9 @@ repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || repo_root="$PWD"
 
 If `cwd` is not in a git repo, ask the user where to scaffold (default to cwd, but confirm).
 
-### 2. Detect task-queuer
+### 2. Detect flow-control
 
-If `<repo-root>/planning/tasks/in-queue/` exists, task-queuer's queue is already set up here. **Don't touch its files.** Only add the lightweight artifacts (leftover-tasks.md, blockers.md, session-logs/, handovers/) alongside. The README.md should mention both systems coexist.
+If `<repo-root>/planning/tasks/in-queue/` exists, flow-control's queue is already set up here. **Don't touch its files.** Only add the lightweight artifacts (leftover-tasks.md, blockers.md, session-logs/, handovers/) alongside. The README.md should mention both systems coexist.
 
 ### 3. Create directories
 
@@ -119,14 +119,14 @@ Lightweight planning artifacts for this repo. Read by `rudder` skills.
 | `session-logs/` | Per-session summaries, append-only | (any) | `start-from-handover` may consult |
 | `handovers/` | Frozen handover snapshots | `context-gate` (plugin `context-mgmt`), `handover`, `handover-with-tasks` | `start-from-handover` |
 
-## Coexistence with task-queuer
+## Coexistence with flow-control
 
-If `task-queuer@danielrosehill` is also in use here, you'll see additional folders alongside (`tasks/in-queue/`, `tasks/holding/`, `tasks/done/`, `bug-reports/`, `project-decisions/`). Different system, different purpose:
+If `flow-control@danielrosehill` is also in use here, you'll see additional folders alongside (`tasks/in-queue/`, `tasks/holding/`, `tasks/done/`, `bug-reports/`, `project-decisions/`). Different system, different purpose:
 
-- **task-queuer** = heavyweight, categorised, lifecycle-tracked queue (Trello-style)
+- **flow-control** = heavyweight, categorised, lifecycle-tracked queue (Trello-style)
 - **claude-rudder lightweight** = parking lot for ideas + blockers + session continuity
 
-They don't overlap by design. A "leftover task" surfaced during a session can be promoted into the task-queuer queue if it grows in scope.
+They don't overlap by design. A "leftover task" surfaced during a session can be promoted into the flow-control queue if it grows in scope.
 ```
 
 ### 5. Acknowledge
@@ -148,4 +148,4 @@ If nothing was created (everything already existed), say:
 - **Idempotent.** Never overwrite existing files. If you find a `leftover-tasks.md` with content, leave it alone.
 - **No git commits.** Scaffolding is local — let the user decide when to commit.
 - **No top-level `.gitignore` modifications.** The planning folder should be tracked by default; if the user wants to ignore parts of it, they decide.
-- **Don't presume the variant.** If neither task-queuer nor any planning structure exists, the lightweight version is the default. The user can layer on task-queuer later.
+- **Don't presume the variant.** If neither flow-control nor any planning structure exists, the lightweight version is the default. The user can layer on flow-control later.
